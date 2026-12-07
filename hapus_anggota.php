@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
 
 // Memastikan data dikirim menggunakan POST
@@ -10,10 +11,15 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 // Mengambil ID anggota
 $id = $_POST['id'];
 
-// Memeriksa ID
-// if (!isset($id) || !ctype_digit((string) $id)) {
-//      die("ID anggota tidak valid.");
-// }
+// 1. Ambil dan periksa id
+$id = isset($_POST["id"]) ? trim($_POST["id"]) : "";
+
+if ($id === "" || !ctype_digit($id)) {
+    header("Location: data_anggota.php?status=id_tidak_valid");
+    exit;
+}
+$id_angka = (int) $id;
+
 // Membuat query DELETE
 $query = "DELETE FROM anggota WHERE id = ?";
 // Menyiapkan prepared statement

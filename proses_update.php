@@ -6,6 +6,7 @@ Kelas   : TI-2C
 
 <?php
 require_once "koneksi.php";
+require_once "auth.php";
 
 // Memastikan data dikirim menggunakan POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

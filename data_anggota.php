@@ -5,7 +5,10 @@ Kelas   : TI-2C
 -->
 
 <?php
+session_start();
+
 require_once "koneksi.php";
+require_once "auth.php"; 
 
 // Mengambil seluruh data anggota
 $sql = "SELECT id, no_anggota, nama_lengkap, email,
@@ -29,9 +32,13 @@ if (!$result) {
 <body>
 
     <h2>Data Anggota Perpustakaan</h2>
-
+    <p>Halo, <strong><?= htmlspecialchars($_SESSION["nama_lengkap"]); ?></strong></p>
     <a href="form_anggota.php">Kembali ke Form Pendaftaran</a>
 
+    <form action="logout.php" method="POST" style="display: inline;"
+    onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
     <br><br>
 
     <table border="1" cellpadding="8" cellspacing="0">
@@ -66,8 +73,7 @@ if (!$result) {
             </td>
         </tr>
         <?php } ?>
-
     </table>
-
+    <a href="form_anggota.php">Kembali ke formulir</a>
 </body>
 </html>

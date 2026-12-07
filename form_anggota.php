@@ -3,7 +3,9 @@ Nama    : Shafa Sabilillah
 NIM     : 250302094
 Kelas   : TI-2C
 -->
-
+<?php
+require_once "auth.php";
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>

@@ -1,0 +1,56 @@
+<!-- 
+Nama    : Shafa Sabilillah
+NIM     : 250302094
+Kelas   : TI-2C
+-->
+
+<?php
+session_start();
+require_once "koneksi.php";
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["login"])) {
+    header("Location: login.php");
+    exit;
+}
+
+// 2. Ambil input
+$username = isset($_POST["username"]) ? trim($_POST["username"]) : "";
+$password = isset($_POST["password"]) ? $_POST["password"] : "";
+
+if ($username === "" || $password === "") {
+    $_SESSION["login_error"] = "Username dan password wajib diisi.";
+    header("Location: login.php");
+    exit;
+}
+
+// 3. Cari pengguna berdasarkan username
+$sql = "SELECT id, username, password, nama_lengkap FROM users WHERE username = ?";
+$stmt = mysqli_prepare($koneksi, $sql);
+$user = null;
+
+if ($stmt) {
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    mysqli_stmt_execute($stmt);
+    $hasil = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($hasil);   // null bila username tidak ada
+    mysqli_stmt_close($stmt);
+}
+mysqli_close($koneksi);
+
+// 4. Periksa password dengan password_verify()
+if ($user && password_verify($password, $user["password"])) {
+    // Ganti ID session agar ID sebelum login tidak bisa dipakai lagi
+    session_regenerate_id(true);
+
+    $_SESSION["user_id"] = (int) $user["id"];
+    $_SESSION["username"] = $user["username"];
+    $_SESSION["nama_lengkap"] = $user["nama_lengkap"];
+
+    header("Location: data_anggota.php");
+    exit;
+}
+
+// 5. Gagal: pesan sengaja dibuat umum
+$_SESSION["login_error"] = "Username atau password salah.";
+header("Location: login.php");
+exit;
